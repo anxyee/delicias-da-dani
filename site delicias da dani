@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícias da Dani - Cardápio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #fd79a8, #fdcb6e, #6c5ce7);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 192, 203, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(173, 216, 230, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating-candy {
+            position: fixed;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-candy:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-candy:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+        .floating-candy:nth-child(3) { top: 60%; left: 8%; animation-delay: 2s; }
+        .floating-candy:nth-child(4) { top: 70%; right: 5%; animation-delay: 3s; }
+        .floating-candy:nth-child(5) { top: 40%; left: 3%; animation-delay: 4s; }
+        .floating-candy:nth-child(6) { top: 80%; right: 15%; animation-delay: 5s; }
+        .floating-candy:nth-child(7) { top: 30%; right: 20%; animation-delay: 1.5s; }
+        .floating-candy:nth-child(8) { top: 50%; left: 15%; animation-delay: 3.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .quantity-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+    <!-- Floating Candies -->
+    <div class="floating-candy text-4xl">🍭</div>
+    <div class="floating-candy text-3xl">🧁</div>
+    <div class="floating-candy text-4xl">🍫</div>
+    <div class="floating-candy text-3xl">🍰</div>
+    <div class="floating-candy text-4xl">🍪</div>
+    <div class="floating-candy text-3xl">🎂</div>
+    <div class="floating-candy text-4xl">🍩</div>
+    <div class="floating-candy text-3xl">🍬</div>
+
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="relative mb-4">
+                <h1 class="text-7xl md:text-8xl font-black text-white mb-2 drop-shadow-2xl">
+                    Delícias da Dani
+                </h1>
+                <div class="absolute -top-2 -left-2 text-6xl md:text-7xl opacity-30 animate-bounce">🍰</div>
+                <div class="absolute -top-2 -right-2 text-6xl md:text-7xl opacity-30 animate-bounce" style="animation-delay: 0.5s;">🧁</div>
+                <div class="absolute -bottom-2 left-1/4 text-5xl opacity-40 animate-bounce" style="animation-delay: 1s;">✨</div>
+                <div class="absolute -bottom-2 right-1/4 text-5xl opacity-40 animate-bounce" style="animation-delay: 1.5s;">💖</div>
+                <div class="text-center">
+                    <span class="inline-block bg-gradient-to-r from-yellow-300 to-pink-300 text-purple-800 px-6 py-2 rounded-full text-xl font-bold shadow-lg animate-pulse">
+                        🌟 A Doçura que Você Merece! 🌟
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Frase de Impacto -->
+            <div class="bg-gradient-to-r from-yellow-400 via-pink-400 to-purple-500 rounded-full p-1 mb-6 max-w-3xl mx-auto">
+                <div class="bg-white rounded-full px-8 py-4">
+                    <h2 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                        "Transformando momentos em sabores inesquecíveis!"
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Destaques Principais -->
+            <div class="grid md:grid-cols-3 gap-4 mb-6 max-w-4xl mx-auto">
+                <div class="bg-green-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <h3 class="text-white font-bold text-lg">Entregas Rápidas</h3>
+                    <p class="text-green-100 text-sm">Receba seus doces fresquinhos em casa</p>
+                </div>
+                
+                <div class="bg-pink-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">💖</div>
+                    <h3 class="text-white font-bold text-lg">Feitos com Amor</h3>
+                    <p class="text-pink-100 text-sm">Cada doce é uma obra de arte comestível</p>
+                </div>
+                
+                <div class="bg-purple-500/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">⭐</div>
+                    <h3 class="text-white font-bold text-lg">Qualidade Premium</h3>
+                    <p class="text-purple-100 text-sm">Ingredientes selecionados e receitas especiais</p>
+                </div>
+            </div>
+
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-6 max-w-2xl mx-auto shadow-xl">
+                <p class="text-gray-700 text-lg mb-2">
+                    ✨ Esta é apenas uma representação de como ficaria o seu pedido total ✨
+                </p>
+                <p class="text-pink-600 text-xl font-semibold mb-4">
+                    🎯 Faça seu pedido e comprove a qualidade!
+                </p>
+                <div class="flex items-center justify-center gap-2 text-green-600 font-semibold text-xl">
+                    <span>📱 WhatsApp:</span>
+                    <a href="https://wa.me/5511960339588" target="_blank" rel="noopener noreferrer" 
+                       class="hover:text-green-700 transition-colors">
+                        (11) 96033-9588
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showTab('tradicional')" id="tab-tradicional" 
+                    class="tab-active px-6 py-3 rounded-full font-semibold transition-all">
+                🍬 Doces Tradicionais
+            </button>
+            <button onclick="showTab('gourmet')" id="tab-gourmet" 
+                    class="bg-white/80 text-gray-700 px-6 py-3 rounded-full font-semibold transition-all hover:bg-white">
+                👑 Doces Gourmet
+            </button>
+            <button onclick="showTab('outras')" id="tab-outras" 
+                    class="bg-white/80 text-gray-700 px-6 py-3 rounded-full font-semibold transition-all hover:bg-white">
+                🎁 Outras Delícias
+            </button>
+            <button onclick="showTab('galeria')" id="tab-galeria" 
+                    class="bg-white/80 text-gray-700 px-6 py-3 rounded-full font-semibold transition-all hover:bg-white">
+                📸 Galeria de Fotos
+            </button>
+        </div>
+
+        <!-- Doces Tradicionais -->
+        <div id="content-tradicional" class="tab-content">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl mb-8">
+                <h2 class="text-4xl font-bold text-center mb-2 text-purple-800">🍬 Doces Tradicionais</h2>
+                <p class="text-center text-xl text-purple-600 mb-8">R$ 100 o cento (15g cada)</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card-hover bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">💋</div>
+                        <h3 class="text-xl font-bold text-pink-800 mb-2">Beijinho</h3>
+                        <p class="text-gray-600 text-sm mb-4">Clássico doce de coco com açúcar cristal, irresistível e tradicional</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('beijinho', -1)" class="quantity-btn bg-pink-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-beijinho" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('beijinho', 1)" class="quantity-btn bg-pink-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍫</div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Brigadeiro</h3>
+                        <p class="text-gray-600 text-sm mb-4">O rei dos doces brasileiros, cremoso e coberto com granulado</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('brigadeiro', -1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-brigadeiro" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('brigadeiro', 1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🥛</div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">Ninho</h3>
+                        <p class="text-gray-600 text-sm mb-4">Doce cremoso de leite ninho, sabor único e marcante</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('ninho', -1)" class="quantity-btn bg-blue-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-ninho" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('ninho', 1)" class="quantity-btn bg-blue-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-red-100 to-red-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍓</div>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Moranguinho</h3>
+                        <p class="text-gray-600 text-sm mb-4">Doce refrescante com sabor de morango, colorido e saboroso</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('moranguinho', -1)" class="quantity-btn bg-red-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-moranguinho" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('moranguinho', 1)" class="quantity-btn bg-red-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doces Gourmet -->
+        <div id="content-gourmet" class="tab-content hidden">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl mb-8">
+                <h2 class="text-4xl font-bold text-center mb-2 text-purple-800">👑 Doces Gourmet</h2>
+                <p class="text-center text-xl text-purple-600 mb-8">R$ 130 o cento (15g cada)</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card-hover bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍫</div>
+                        <h3 class="text-xl font-bold text-yellow-800 mb-2">Brigadeiro Belga</h3>
+                        <p class="text-gray-600 text-sm mb-4">Brigadeiro premium feito com chocolate belga de alta qualidade</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('brigadeirobelga', -1)" class="quantity-btn bg-yellow-600 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-brigadeirobelga" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('brigadeirobelga', 1)" class="quantity-btn bg-yellow-600 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍯</div>
+                        <h3 class="text-xl font-bold text-orange-800 mb-2">Ninho com Nutella</h3>
+                        <p class="text-gray-600 text-sm mb-4">Combinação perfeita do leite ninho com a cremosidade da Nutella</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('ninhonutella', -1)" class="quantity-btn bg-orange-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-ninhonutella" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('ninhonutella', 1)" class="quantity-btn bg-orange-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🥨</div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Churros com Doce de Leite</h3>
+                        <p class="text-gray-600 text-sm mb-4">Churros crocante recheado com doce de leite cremoso</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('churros', -1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-churros" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('churros', 1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">💑</div>
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">Casadinho</h3>
+                        <p class="text-gray-600 text-sm mb-4">Ninho com Brigadeiro ou Moranguinho com Brigadeiro e Nutella</p>
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <button onclick="updateQuantity('casadinho', -1)" class="quantity-btn bg-purple-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-casadinho" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('casadinho', 1)" class="quantity-btn bg-purple-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                        <div id="sabores-casadinho" class="hidden">
+                            <p class="text-xs text-gray-600 mb-2">Selecione o sabor:</p>
+                            <select class="text-xs p-1 rounded border w-full" onchange="updateFlavorSelection('casadinho', this.value)">
+                                <option value="">Escolha um sabor</option>
+                                <option value="Ninho com Brigadeiro">Ninho com Brigadeiro</option>
+                                <option value="Moranguinho com Brigadeiro e Nutella">Moranguinho com Brigadeiro e Nutella</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🥥</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Coco Queimado</h3>
+                        <p class="text-gray-600 text-sm mb-4">Doce de coco com açúcar queimado, sabor caramelizado único</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('cocoqueimado', -1)" class="quantity-btn bg-green-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-cocoqueimado" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('cocoqueimado', 1)" class="quantity-btn bg-green-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outras Delícias -->
+        <div id="content-outras" class="tab-content hidden">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl mb-8">
+                <h2 class="text-4xl font-bold text-center mb-8 text-purple-800">🎁 Outras Delícias</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card-hover bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">📦</div>
+                        <h3 class="text-xl font-bold text-pink-800 mb-2">Caixinha com 4 sabores</h3>
+                        <p class="text-gray-600 text-sm mb-2">25g cada - R$ 12</p>
+                        <p class="text-gray-600 text-xs mb-4">Escolha 4 sabores: Beijinho, Brigadeiro, Ninho, Moranguinho</p>
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <button onclick="updateQuantity('caixinha', -1)" class="quantity-btn bg-pink-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-caixinha" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('caixinha', 1)" class="quantity-btn bg-pink-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                        <div id="sabores-caixinha" class="hidden">
+                            <p class="text-xs text-gray-600 mb-2">Selecione os sabores:</p>
+                            <div class="grid grid-cols-2 gap-1 text-xs">
+                                <label class="flex items-center"><input type="checkbox" class="mr-1" value="Beijinho"> Beijinho</label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-1" value="Brigadeiro"> Brigadeiro</label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-1" value="Ninho"> Ninho</label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-1" value="Moranguinho"> Moranguinho</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍰</div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Brownie</h3>
+                        <p class="text-gray-600 text-sm mb-2">150g - R$ 12</p>
+                        <p class="text-gray-600 text-xs mb-4">Escolha o sabor: Beijinho, Ninho com Nutella, Brigadeiro, Doce de Leite</p>
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <button onclick="updateQuantity('brownie', -1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-brownie" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('brownie', 1)" class="quantity-btn bg-amber-600 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                        <div id="sabores-brownie" class="hidden">
+                            <p class="text-xs text-gray-600 mb-2">Selecione o sabor:</p>
+                            <select class="text-xs p-1 rounded border w-full" onchange="updateFlavorSelection('brownie', this.value)">
+                                <option value="">Escolha um sabor</option>
+                                <option value="Beijinho">Beijinho</option>
+                                <option value="Ninho com Nutella">Ninho com Nutella</option>
+                                <option value="Brigadeiro">Brigadeiro</option>
+                                <option value="Doce de Leite">Doce de Leite</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍦</div>
+                        <h3 class="text-xl font-bold text-yellow-800 mb-2">Cones</h3>
+                        <p class="text-gray-600 text-sm mb-2">R$ 10</p>
+                        <p class="text-gray-600 text-xs mb-4">Escolha o sabor: Beijinho, Ninho com Nutella, Brigadeiro, Doce de Leite, Ferrero Rocher, Dois Amores</p>
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <button onclick="updateQuantity('cones', -1)" class="quantity-btn bg-yellow-600 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-cones" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('cones', 1)" class="quantity-btn bg-yellow-600 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                        <div id="sabores-cones" class="hidden">
+                            <p class="text-xs text-gray-600 mb-2">Selecione o sabor:</p>
+                            <select class="text-xs p-1 rounded border w-full" onchange="updateFlavorSelection('cones', this.value)">
+                                <option value="">Escolha um sabor</option>
+                                <option value="Beijinho">Beijinho</option>
+                                <option value="Ninho com Nutella">Ninho com Nutella</option>
+                                <option value="Brigadeiro">Brigadeiro</option>
+                                <option value="Doce de Leite">Doce de Leite</option>
+                                <option value="Ferrero Rocher">Ferrero Rocher</option>
+                                <option value="Dois Amores">Dois Amores</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-red-100 to-red-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🍗</div>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Coxinha de Morango</h3>
+                        <p class="text-gray-600 text-sm mb-2">R$ 12</p>
+                        <p class="text-gray-600 text-xs mb-4">Escolha o sabor: Brigadeiro ou Ninho</p>
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <button onclick="updateQuantity('coxinha', -1)" class="quantity-btn bg-red-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-coxinha" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('coxinha', 1)" class="quantity-btn bg-red-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                        <div id="sabores-coxinha" class="hidden">
+                            <p class="text-xs text-gray-600 mb-2">Selecione o sabor:</p>
+                            <select class="text-xs p-1 rounded border w-full" onchange="updateFlavorSelection('coxinha', this.value)">
+                                <option value="">Escolha um sabor</option>
+                                <option value="Brigadeiro">Brigadeiro</option>
+                                <option value="Ninho">Ninho</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-gradient-to-br from-rose-100 to-rose-200 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">💖</div>
+                        <h3 class="text-xl font-bold text-rose-800 mb-2">Morango do Amor</h3>
+                        <p class="text-gray-600 text-sm mb-2">R$ 12</p>
+                        <p class="text-gray-600 text-xs mb-4">Morango fresco coberto com chocolate especial</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="updateQuantity('morangoamor', -1)" class="quantity-btn bg-rose-500 text-white w-8 h-8 rounded-full">-</button>
+                            <span id="qty-morangoamor" class="font-bold text-lg w-8 text-center">0</span>
+                            <button onclick="updateQuantity('morangoamor', 1)" class="quantity-btn bg-rose-500 text-white w-8 h-8 rounded-full">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Galeria de Fotos -->
+        <div id="content-galeria" class="tab-content hidden">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-xl mb-8">
+                <h2 class="text-4xl font-bold text-center mb-4 text-purple-800">📸 Galeria de Fotos</h2>
+                <div class="bg-gradient-to-r from-pink-200 to-purple-200 rounded-2xl p-6 mb-8 text-center">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-2">✨ Nossas Criações Especiais ✨</h3>
+                    <p class="text-lg text-purple-700 font-semibold">🎂 Doces já feitos por nós com muito carinho! 🎂</p>
+                    <p class="text-purple-600 mt-2">Veja a qualidade e o capricho que colocamos em cada doce</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/p7uP2TC.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Nossas Criações Especiais</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Doces artesanais feitos com muito carinho</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/fIUvZww.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Doces Gourmet</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Sabores únicos e especiais</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/w4BGq9D.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Apresentação Especial</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Cuidado em cada detalhe</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/aRVpqMU.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Doces Tradicionais</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Receitas clássicas e saborosas</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/cuDKPnr.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Coleção Premium</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Doces de alta qualidade</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/YtzVzpf.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Momentos Especiais</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Doces para celebrar</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/1WLIQb1.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Arte Comestível</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Beleza e sabor em cada doce</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/Amrftg4.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Variedade Exclusiva</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Combinações únicas de sabores</p>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-4 shadow-lg">
+                        <img src="https://imgur.com/1U4SS3d.jpg" alt="Criação das Delícias da Dani" 
+                             class="w-full h-64 object-cover rounded-xl mb-4"
+                             onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+                        <h3 class="text-lg font-semibold text-center text-gray-800">Embalagens Especiais</h3>
+                        <p class="text-gray-600 text-sm text-center mt-2">Perfeitas para presentear</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumo do Pedido -->
+        <div id="order-summary" class="bg-white/95 backdrop-blur-sm rounded-3xl p-8 shadow-xl sticky bottom-4">
+            <h3 class="text-2xl font-bold text-center mb-4 text-purple-800">📋 Resumo do Pedido</h3>
+            <div id="order-items" class="mb-4 max-h-40 overflow-y-auto"></div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center text-xl font-bold text-purple-800">
+                    <span>Total:</span>
+                    <span id="total-price">R$ 0,00</span>
+                </div>
+                <button onclick="sendWhatsApp()" 
+                        class="w-full mt-4 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105">
+                    📱 Enviar Pedido via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prices = {
+            // Tradicionais - R$ 100 o cento
+            beijinho: 100, brigadeiro: 100, ninho: 100, moranguinho: 100,
+            // Gourmet - R$ 130 o cento
+            brigadeirobelga: 130, ninhonutella: 130, churros: 130, casadinho: 130, cocoqueimado: 130,
+            // Outras
+            caixinha: 12, brownie: 12, cones: 10, coxinha: 12, morangoamor: 12
+        };
+
+        const names = {
+            beijinho: 'Beijinho', brigadeiro: 'Brigadeiro', ninho: 'Ninho', moranguinho: 'Moranguinho',
+            brigadeirobelga: 'Brigadeiro Belga', ninhonutella: 'Ninho com Nutella', churros: 'Churros com Doce de Leite',
+            casadinho: 'Casadinho', cocoqueimado: 'Coco Queimado', caixinha: 'Caixinha com 4 sabores',
+            brownie: 'Brownie', cones: 'Cones', coxinha: 'Coxinha de Morango', morangoamor: 'Morango do Amor'
+        };
+
+        const units = {
+            beijinho: 'cento', brigadeiro: 'cento', ninho: 'cento', moranguinho: 'cento',
+            brigadeirobelga: 'cento', ninhonutella: 'cento', churros: 'cento', casadinho: 'cento', cocoqueimado: 'cento',
+            caixinha: 'unidade', brownie: 'unidade', cones: 'unidade', coxinha: 'unidade', morangoamor: 'unidade'
+        };
+
+        // Armazenar sabores selecionados
+        const selectedFlavors = {
+            caixinha: [],
+            brownie: '',
+            cones: '',
+            coxinha: ''
+        };
+
+        function showTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('bg-white/80', 'text-gray-700', 'hover:bg-white');
+            });
+            
+            // Show selected content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('bg-white/80', 'text-gray-700', 'hover:bg-white');
+        }
+
+        function updateQuantity(item, change) {
+            const qtyElement = document.getElementById(`qty-${item}`);
+            let currentQty = parseInt(qtyElement.textContent);
+            let newQty = Math.max(0, currentQty + change);
+            qtyElement.textContent = newQty;
+            
+            // Mostrar/esconder seleção de sabores para itens das "Outras Delícias"
+            const flavorDiv = document.getElementById(`sabores-${item}`);
+            if (flavorDiv) {
+                if (newQty > 0) {
+                    flavorDiv.classList.remove('hidden');
+                } else {
+                    flavorDiv.classList.add('hidden');
+                    // Limpar sabores selecionados quando quantidade for 0
+                    if (selectedFlavors[item] !== undefined) {
+                        if (Array.isArray(selectedFlavors[item])) {
+                            selectedFlavors[item] = [];
+                        } else {
+                            selectedFlavors[item] = '';
+                        }
+                    }
+                }
+            }
+            
+            updateOrderSummary();
+        }
+
+        function updateFlavorSelection(item, flavor) {
+            selectedFlavors[item] = flavor;
+        }
+
+        // Função para lidar com checkboxes da caixinha
+        function updateCaixinhaFlavors() {
+            const checkboxes = document.querySelectorAll('#sabores-caixinha input[type="checkbox"]');
+            selectedFlavors.caixinha = [];
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedFlavors.caixinha.push(checkbox.value);
+                }
+            });
+        }
+
+        // Adicionar event listeners para checkboxes da caixinha
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('#sabores-caixinha input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateCaixinhaFlavors);
+            });
+        });
+
+        function updateOrderSummary() {
+            const orderItems = document.getElementById('order-items');
+            const totalPrice = document.getElementById('total-price');
+            
+            let items = [];
+            let total = 0;
+            
+            Object.keys(prices).forEach(item => {
+                const qty = parseInt(document.getElementById(`qty-${item}`).textContent);
+                if (qty > 0) {
+                    const itemTotal = prices[item] * qty;
+                    total += itemTotal;
+                    
+                    let itemName = names[item];
+                    let flavorText = '';
+                    
+                    // Adicionar sabores selecionados ao nome do item
+                    if (selectedFlavors[item] !== undefined) {
+                        if (item === 'caixinha' && selectedFlavors[item].length > 0) {
+                            flavorText = ` (${selectedFlavors[item].join(', ')})`;
+                        } else if (item !== 'caixinha' && selectedFlavors[item]) {
+                            flavorText = ` (${selectedFlavors[item]})`;
+                        }
+                    }
+                    
+                    items.push(`
+                        <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                            <span class="text-sm">${itemName}${flavorText} (${qty} ${units[item]})</span>
+                            <span class="font-semibold">R$ ${itemTotal.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                    `);
+                }
+            });
+            
+            orderItems.innerHTML = items.length > 0 ? items.join('') : '<p class="text-gray-500 text-center">Nenhum item selecionado</p>';
+            totalPrice.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function sendWhatsApp() {
+            let message = "🍰 *Pedido - Delícias da Dani* 🍰\n\n";
+            let hasItems = false;
+            
+            Object.keys(prices).forEach(item => {
+                const qty = parseInt(document.getElementById(`qty-${item}`).textContent);
+                if (qty > 0) {
+                    hasItems = true;
+                    const itemTotal = prices[item] * qty;
+                    
+                    let itemName = names[item];
+                    let flavorText = '';
+                    
+                    // Adicionar sabores selecionados à mensagem
+                    if (selectedFlavors[item] !== undefined) {
+                        if (item === 'caixinha' && selectedFlavors[item].length > 0) {
+                            flavorText = ` (Sabores: ${selectedFlavors[item].join(', ')})`;
+                        } else if (item !== 'caixinha' && selectedFlavors[item]) {
+                            flavorText = ` (Sabor: ${selectedFlavors[item]})`;
+                        }
+                    }
+                    
+                    message += `• ${itemName}${flavorText}: ${qty} ${units[item]} - R$ ${itemTotal.toFixed(2).replace('.', ',')}\n`;
+                }
+            });
+            
+            if (!hasItems) {
+                alert('Por favor, selecione pelo menos um item para fazer o pedido!');
+                return;
+            }
+            
+            const total = Object.keys(prices).reduce((sum, item) => {
+                const qty = parseInt(document.getElementById(`qty-${item}`).textContent);
+                return sum + (prices[item] * qty);
+            }, 0);
+            
+            message += `\n💰 *Total: R$ ${total.toFixed(2).replace('.', ',')}*`;
+            
+            const whatsappUrl = `https://wa.me/5511960339588?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Initialize
+        updateOrderSummary();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9883f875c145007b',t:'MTc1OTQwNTcwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
